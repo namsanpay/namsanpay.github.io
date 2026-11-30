@@ -378,3 +378,48 @@ th{background:#EEF3FB}
 /* 2026-11-30 로고 윗줄: 글자를 CSS로 그려 검색·AI가 "남 산 페 이"로 띄어 읽지 않게 함 */
 .brand-ko i{font-style:normal;color:#2162AF;font-weight:800}
 .brand-ko i::before{content:attr(data-c)}
+
+/* 2026-11-30 글 속 글자 카드(이미지 대신 실제 글자) — 본사 소개 카드 톤: 베이지 바탕·남색 글씨 */
+.tcard{margin:28px 0;padding:30px 32px 28px;background:#F3F1EC;color:#1B2A44;border-radius:10px;word-break:keep-all;line-height:1.6}
+.tcard::before{content:"";display:block;width:36px;height:4px;background:#1B2A44;margin-bottom:16px}
+.tcard p{margin:0}
+.tc-kicker{font-size:14.5px;color:#4A5568;margin-bottom:6px!important}
+.tc-title{font-family:'Noto Serif KR','Nanum Myeongjo',serif;font-weight:700;font-size:25px;line-height:1.35;letter-spacing:-.5px;color:#1B2A44}
+.tc-lead{margin-top:14px!important;font-size:17px;color:#3A4A63;line-height:1.6}
+.tc-lead b{color:#1B2A44}
+.tcard>.tc-list,.tcard>.tc-grid,.tcard>.tc-cols,.tcard>.tc-tablewrap,.tcard>.tc-eq,.tcard>.tc-big{margin-top:20px}
+.tc-list{display:flex;flex-direction:column;gap:8px}
+.tc-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tc-item{display:flex;gap:14px;align-items:flex-start;background:#FBFAF7;border:1px solid #DAD6CC;border-radius:8px;padding:12px 16px}
+.tc-num{flex:none;font-family:'Noto Serif KR',serif;font-weight:700;font-size:16px;min-width:24px;line-height:1.6}
+.tc-t{font-size:16px;font-weight:700;line-height:1.5}
+.tc-grid .tc-t{font-weight:500;font-size:15px}
+.tc-d{font-size:14.5px;color:#4A5568;margin-top:2px;line-height:1.55}
+.tc-note{margin-top:16px;font-size:15px;color:#3A4A63;line-height:1.6;border-left:3px solid #1B2A44;padding-left:12px}
+.tc-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tc-col{background:#FBFAF7;border:1px solid #DAD6CC;border-radius:8px;padding:16px 18px}
+.tc-colh{font-size:16px;font-weight:700;padding-bottom:8px;margin-bottom:6px!important;border-bottom:1px solid #DAD6CC}
+.tc-col ul{list-style:none;margin:0;padding:0}
+.tc-col li{font-size:15px;line-height:1.55;padding:5px 0 5px 16px;position:relative;color:#2E3D55}
+.tc-col li::before{content:"";position:absolute;left:1px;top:14px;width:6px;height:6px;background:#1B2A44;border-radius:50%}
+.tc-tablewrap{overflow-x:auto}
+.tcard table{display:table;width:100%;min-width:0;border-collapse:collapse;background:#FBFAF7;border:1px solid #DAD6CC;font-size:15px;margin:0}
+.tcard th,.tcard td{padding:10px 14px;border:0;border-bottom:1px solid #DAD6CC;text-align:left;line-height:1.5;vertical-align:top}
+.tcard th{background:#1B2A44;color:#F3F1EC;font-weight:500;white-space:normal}
+.tcard td:first-child,.tcard th:first-child{white-space:nowrap}
+.tcard td.tc-r{text-align:right;white-space:nowrap}
+.tcard tr.tc-em td{font-weight:700;background:#ECE8DF}
+.tc-eq{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tc-box{background:#FBFAF7;border:1px solid #DAD6CC;border-radius:8px;padding:10px 16px;text-align:center}
+.tc-box .tc-s{display:block;font-size:13px;color:#4A5568}
+.tc-box b{font-size:20px}
+.tc-box.tc-dark{background:#1B2A44;color:#F3F1EC;border-color:#1B2A44}
+.tc-box.tc-dark .tc-s{color:#C9D3E3}
+.tc-op{font-size:22px;color:#4A5568}
+.tc-big{display:flex;align-items:center;gap:18px}
+.tc-big .tc-from,.tc-big .tc-to{font-family:'Noto Serif KR',serif;font-weight:700}
+.tc-big .tc-from{font-size:40px;color:#8A93A3;text-decoration:line-through}
+.tc-big .tc-to{font-size:56px}
+.tc-big .tc-arrow{font-size:30px;color:#4A5568}
+.tc-tags{margin-top:16px!important;padding-top:12px;border-top:1px solid #C9C5BC;font-size:14px;color:#4A5568}
+@media (max-width:720px){.tcard td:first-child,.tcard th:first-child{white-space:normal}.tcard th,.tcard td{padding:9px 10px}.tcard{padding:24px 20px}.tc-title{font-size:21px}.tc-grid,.tc-cols{grid-template-columns:1fr}.tc-lead{font-size:16px}}
