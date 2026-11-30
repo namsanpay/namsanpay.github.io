@@ -374,3 +374,7 @@ th{background:#EEF3FB}
 .hero::after{content:"";position:absolute;right:0;bottom:0;width:66%;height:96%;background:url(/assets/brand/namsan-bridge.svg) no-repeat right bottom/contain;pointer-events:none;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 32%);mask-image:linear-gradient(to right,transparent 0,#000 32%)}
 .hero-inner{position:relative;z-index:1}
 @media (max-width:900px){.hero::after{display:none}}
+
+/* 2026-11-30 로고 윗줄: 글자를 CSS로 그려 검색·AI가 "남 산 페 이"로 띄어 읽지 않게 함 */
+.brand-ko i{font-style:normal;color:#2162AF;font-weight:800}
+.brand-ko i::before{content:attr(data-c)}
