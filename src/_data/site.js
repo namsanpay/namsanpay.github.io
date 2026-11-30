@@ -60,4 +60,7 @@ export default {
   // 검색엔진 소유 확인 코드 (네이버 서치어드바이저 / 구글 서치콘솔에서 발급받아 넣음)
   naverVerification: "f7b880f42663430b98f58b3fad511b33f91e2d9f",
   googleVerification: "",
+
+  // 방문자 분석 — 구글 애널리틱스(GA4) 측정 ID (예: "G-ABC123XYZ"). 비어 있으면 분석 코드가 들어가지 않습니다.
+  ga4Id: "",
 };

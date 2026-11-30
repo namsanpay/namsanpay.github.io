@@ -29,6 +29,8 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/style.css?v={{ buildVer }}">
+{% if site.ga4Id %}<script async src="https://www.googletagmanager.com/gtag/js?id={{ site.ga4Id }}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','{{ site.ga4Id }}');</script>{% endif %}
 {% block head %}{% endblock %}
 </head>
 <body>
@@ -95,6 +97,17 @@
         navigator.clipboard.writeText(addr).then(() => show(addr + ' 주소가 복사되었습니다'), () => {});
       } catch (e) {}
     });
+  });
+})();
+// 문의 행동 기록(분석 코드가 있을 때만): 전화·이메일·견적 문의 버튼
+(() => {
+  if (typeof window.gtag !== 'function') return;
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href]');
+    if (!a) return;
+    const h = a.getAttribute('href');
+    const method = h.startsWith('tel:') ? 'phone' : h.startsWith('mailto:') ? 'email' : /#contact$/.test(h) ? 'quote_button' : '';
+    if (method) gtag('event', 'contact_click', { method, link_url: h, page_location: location.href });
   });
 })();
 </script>
