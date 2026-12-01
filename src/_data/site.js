@@ -4,9 +4,9 @@ export default {
   service: "남산PAY 급여아웃소싱",
   brand: "남산PAY",
   url: "https://namsanpay.com",
-  title: "급여아웃소싱·급여대행 | 남산PAY - 노무법인 남산",
+  title: "남산페이(남산PAY) 급여아웃소싱·급여대행 | 노무법인 남산",
   description:
-    "2008년 설립 노무법인 남산 급여아웃소싱. 공인노무사와 급여 전문 실무자가 급여계산·4대보험 신고·퇴직금 정산까지 관리합니다.",
+    "남산페이(남산PAY)는 2008년 설립 노무법인 남산의 급여아웃소싱 서비스입니다. 급여계산·4대보험 신고·퇴직금 정산까지 관리합니다.",
 
   phone: "02-585-7747~8",
   email: "namsan@namsanhr.com",
