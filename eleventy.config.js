@@ -1,3 +1,5 @@
+import fs from "node:fs";
+
 export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
   eleventyConfig.addPassthroughCopy({ "src/CNAME": "CNAME" });
@@ -19,6 +21,29 @@ export default function (eleventyConfig) {
       .filter((p) => !p.data.draft)
       .sort((a, b) => b.date - a.date)
   );
+
+  // 게시글 200편 시리즈의 글 번호 참조: {% rel "21,22" %}
+  // 이미 게시된 글만 " (관련 글: 제목)" 링크로 바꾸고, 미게시·보류 글은 아무것도 출력하지 않음
+  // 번호 → 주소 대응표: src/_data/guideMap.json
+  const guideMap = JSON.parse(fs.readFileSync("src/_data/guideMap.json", "utf8"));
+  const postInfo = (slug) => {
+    const f = `src/posts/${slug}.md`;
+    if (!fs.existsSync(f)) return null;
+    const fm = (fs.readFileSync(f, "utf8").match(/^---\n([\s\S]*?)\n---/) || [])[1] || "";
+    if (/^draft:\s*true\s*$/m.test(fm)) return null;
+    const t = (fm.match(/^title:\s*"?(.*?)"?\s*$/m) || [])[1];
+    return t ? { url: `/board/${slug}/`, title: t.replace(/\\"/g, '"') } : null;
+  };
+  eleventyConfig.addShortcode("rel", (nums) => {
+    const links = String(nums)
+      .split(",")
+      .map((n) => guideMap[n.trim()])
+      .filter(Boolean)
+      .map(postInfo)
+      .filter(Boolean)
+      .map((p) => `<a href="${p.url}">${p.title}</a>`);
+    return links.length ? ` (관련 글: ${links.join(", ")})` : "";
+  });
 
   eleventyConfig.addFilter("ymd", (d) => {
     const dt = new Date(d);
