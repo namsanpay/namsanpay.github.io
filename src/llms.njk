@@ -1,0 +1,21 @@
+---
+permalink: /llms.txt
+eleventyExcludeFromCollections: true
+---
+# {{ site.center }} (NAMSAN CASE) — {{ site.name }}
+
+> {{ site.tagline }} {{ site.description }}
+
+{{ site.center }}는 {{ site.name }}이 운영하는 기업 측 개별 노동분쟁 서비스입니다. 고객은 기업 대표, HR·인사팀, 감사·준법 담당자입니다.
+
+## 서비스
+{% for s in svc %}- [{{ s.title }}]({{ site.url }}{{ s.url }}): {{ s.desc }}
+{% endfor %}
+## 실무 Q&A
+{% for p in collections.posts %}- [{{ p.data.title }}]({{ site.url }}{{ p.url }})
+{% endfor %}
+## 연락처
+- 전화: {{ site.phone }} / 이메일: {{ site.email }}
+{% for o in site.offices %}- {{ o.label }}: {{ o.address }}
+{% endfor %}- 노무법인 남산: {{ site.mainSite }}
+- 남산PAY 급여아웃소싱: {{ site.paySite }}

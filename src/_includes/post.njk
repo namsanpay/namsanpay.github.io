@@ -1,0 +1,63 @@
+---
+layout: base.njk
+---
+{% set pn = collections.posts | prevNext(page.url) %}
+<nav class="crumbs wrap-narrow" aria-label="위치"><a href="/">홈</a> › <a href="/insights/">실무 Q&amp;A</a> › <span>{{ category }}</span></nav>
+<article class="article">
+  <p><a class="cat" href="/insights/?cat={{ category | urlencode }}">{{ category }}</a></p>
+  <h1>{{ title }}</h1>
+  <p class="meta">{{ site.name }} · {{ page.date | ymd }}</p>
+  <div class="prose">
+    {{ content | safe }}
+  </div>
+  {% set basis = basis %}{% set refs = refs %}
+  {% include "refs.njk" %}
+
+  {% if services and services.length %}
+  <div class="rel-svc">
+    <p class="refs-h">관련 서비스</p>
+    <ul>{% for id in services %}{% set s = svc | byId(id) %}<li><a href="{{ s.url }}">{{ s.title }}</a></li>{% endfor %}</ul>
+  </div>
+  {% endif %}
+
+  <aside class="cta">
+    <div>
+      <strong>기업 사건 상담 및 의뢰</strong>
+      <span>사건의 종류와 진행 단계에 따라 필요한 업무를 상담할 수 있습니다.</span>
+    </div>
+    <a class="btn btn-light" href="/contact/">상담 안내 보기</a>
+  </aside>
+
+  {% if pn.older or pn.newer %}
+  <nav class="prev-next" aria-label="이전·다음 글">
+    {% if pn.older %}<a href="{{ pn.older.url }}"><span>이전 글</span>{{ pn.older.data.title }}</a>{% endif %}
+    {% if pn.newer %}<a href="{{ pn.newer.url }}"><span>다음 글</span>{{ pn.newer.data.title }}</a>{% endif %}
+  </nav>
+  {% endif %}
+</article>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": {{ title | dump | safe }},
+      "description": {{ description | dump | safe }},
+      "datePublished": "{{ page.date | iso }}",
+      "author": { "@type": "Organization", "name": "{{ site.name }}", "@id": "{{ site.url }}/#org" },
+      "publisher": { "@id": "{{ site.url }}/#org" },
+      "mainEntityOfPage": "{{ site.url }}{{ page.url }}",
+      "inLanguage": "ko-KR"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "홈", "item": "{{ site.url }}/" },
+        { "@type": "ListItem", "position": 2, "name": "실무 Q&A", "item": "{{ site.url }}/insights/" },
+        { "@type": "ListItem", "position": 3, "name": {{ title | dump | safe }}, "item": "{{ site.url }}{{ page.url }}" }
+      ]
+    }
+  ]
+}
+</script>

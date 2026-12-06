@@ -1,0 +1,89 @@
+---
+layout: base.njk
+---
+{% set groups = [
+  { id: "investigation", label: "외부조사", h: "신고와 비위 의혹, 사실관계부터 확인합니다" },
+  { id: "dismissal", label: "징계·해고", h: "징계·해고와 근로관계 종료를 검토합니다" },
+  { id: "dispute", label: "기업 인사분쟁", h: "근로자성·구조조정·인사조치 분쟁에 대응합니다" },
+  { id: "commission", label: "노동위원회·예방", h: "노동위원회 사건과 분쟁 예방" }
+] %}
+<section class="hero">
+  <div class="wrap hero-inner">
+    <p class="hero-kicker">{{ site.name }} · {{ site.center }}</p>
+    <h1 class="hero-title">기업의 인사분쟁,<br>조사부터 해결까지.</h1>
+    <p class="hero-lead">노무법인 남산의 개별분쟁 해결센터는 기업에서 발생하는 직장 내 괴롭힘·성희롱 신고, 임직원 비위, 징계 및 해고, 근로자성 분쟁, 인력 구조조정과 노동위원회 사건에 대응하기 위한 전문 서비스입니다.</p>
+    <p class="hero-lead">기업이 당면한 문제를 확인하고 필요한 사실관계 조사, 법률 검토, 인사조치 및 분쟁 대응의 범위를 제시합니다. 외부조사를 의뢰받는 경우 특정 결론을 전제로 하지 않고 사실과 자료에 기초하여 조사합니다.</p>
+    <div class="hero-cta">
+      <a class="btn btn-light" href="/contact/">기업 사건 상담 및 의뢰</a>
+      <a class="btn btn-outline" href="/insights/">실무 Q&amp;A 보기</a>
+    </div>
+  </div>
+</section>
+
+<section id="services" class="wrap section">
+  <p class="eyebrow">핵심 서비스</p>
+  <h2>사건의 종류에 맞는 업무를 맡깁니다</h2>
+  {% for g in groups %}
+  <div class="svc-group" id="{{ g.id }}">
+    <h3 class="svc-group-h"><span>{{ g.label }}</span>{{ g.h }}</h3>
+    <div class="svc-grid">
+      {% for s in svc %}{% if (s.group == g.id) or (g.id == "commission" and s.group == "prevention") %}
+      <a class="svc-card" href="{{ s.url }}">
+        <strong>{{ s.title }}</strong>
+        <span>{{ s.desc }}</span>
+      </a>
+      {% endif %}{% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+</section>
+
+<section id="situations" class="wrap section">
+  <p class="eyebrow">상황별 안내</p>
+  <h2>지금 회사에 어떤 일이 생겼나요?</h2>
+  <ul class="situations">
+    <li><a href="/investigation/harassment/"><strong>신고가 접수됨</strong><span>직장 내 괴롭힘 외부조사</span></a></li>
+    <li><a href="/investigation/disciplinary/"><strong>직원 비위 의혹</strong><span>임직원 비위 및 외부 징계조사</span></a></li>
+    <li><a href="/dismissal/performance/"><strong>저성과자 관리</strong><span>저성과자 관리·PIP 및 해고 자문</span></a></li>
+    <li><a href="/restructuring/"><strong>인력감축 계획</strong><span>기업 인력 구조조정·희망퇴직·정리해고</span></a></li>
+    <li><a href="/employment-status/"><strong>프리랜서 계약 종료</strong><span>근로자성·특수고용직 분쟁</span></a></li>
+    <li><a href="/labor-commission/"><strong>노동위원회 구제신청 접수</strong><span>기업 측 노동위원회 사건 대응</span></a></li>
+  </ul>
+</section>
+
+<section id="process" class="wrap section">
+  <p class="eyebrow">사건 처리 흐름</p>
+  <h2>상담부터 분쟁 대응까지</h2>
+  <ol class="steps">
+    <li><span class="step-no">STEP 1</span><strong>초기 상담</strong></li>
+    <li><span class="step-no">STEP 2</span><strong>사실관계 및 법률 쟁점 확인</strong></li>
+    <li><span class="step-no">STEP 3</span><strong>외부조사 또는 자문</strong></li>
+    <li><span class="step-no">STEP 4</span><strong>후속조치</strong></li>
+    <li><span class="step-no">STEP 5</span><strong>분쟁 대응</strong></li>
+  </ol>
+  <p class="note">조사와 후속 자문 계약 범위는 구분하며 이해충돌을 점검합니다.</p>
+</section>
+
+{% if collections.posts.length %}
+<section id="insights" class="wrap section">
+  <div class="section-head">
+    <div><p class="eyebrow">실무 Q&amp;A</p><h2>기업 인사노무 실무 Q&amp;A</h2></div>
+    <a class="more" href="/insights/">전체 보기 →</a>
+  </div>
+  <ul class="post-list">
+    {% for p in collections.posts | head(6) %}<li><a href="{{ p.url }}"><span class="cat">{{ p.data.category }}</span><span class="post-title">{{ p.data.title }}</span></a></li>{% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+<section class="wrap section section-last">
+  <div class="consult-box">
+    <div>
+      <p class="consult-role">{{ site.center }}</p>
+      <p class="consult-name">기업 사건 상담 및 의뢰</p>
+      <p>사건의 종류와 진행 단계에 따라 필요한 업무를 상담할 수 있습니다.</p>
+      <p>전화 <a href="tel:{{ site.phone.split('~')[0] }}">{{ site.phone }}</a> · 이메일 <a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+    </div>
+    <a class="btn btn-light" href="/contact/">상담 안내 보기</a>
+  </div>
+</section>

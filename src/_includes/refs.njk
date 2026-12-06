@@ -1,0 +1,7 @@
+{% if basis or (refs and refs.length) %}
+<div class="refs">
+  <p class="refs-h">근거</p>
+  {% if basis %}<p>{{ basis }}</p>{% endif %}
+  {% if refs and refs.length %}<ul>{% for r in refs %}{% set s = sources[r] %}<li><a href="{{ s.url }}" rel="noopener" target="_blank">{{ s.label }}</a> <span>국가법령정보센터</span></li>{% endfor %}</ul>{% endif %}
+</div>
+{% endif %}

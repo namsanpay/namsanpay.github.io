@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% set pageTitle = (title + " | " + site.center) if title else site.title %}
+{% set pageDesc = description or site.description %}
+<title>{{ pageTitle }}</title>
+<meta name="description" content="{{ pageDesc }}">
+<link rel="canonical" href="{{ site.url }}{{ page.url }}">
+<meta name="robots" content="index,follow,max-snippet:-1">
+{% if site.naverVerification %}<meta name="naver-site-verification" content="{{ site.naverVerification }}">{% endif %}
+{% if site.googleVerification %}<meta name="google-site-verification" content="{{ site.googleVerification }}">{% endif %}
+<meta property="og:type" content="{{ 'article' if layout == 'post.njk' else 'website' }}">
+<meta property="og:site_name" content="{{ site.center }}">
+<meta property="og:title" content="{{ pageTitle }}">
+<meta property="og:description" content="{{ pageDesc }}">
+<meta property="og:url" content="{{ site.url }}{{ page.url }}">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="{{ site.url }}/assets/brand/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/brand/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v={{ buildVer }}">
+<script type="application/ld+json">{{ schema.org | dump | safe }}</script>
+{% if site.ga4Id %}<script async src="https://www.googletagmanager.com/gtag/js?id={{ site.ga4Id }}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','{{ site.ga4Id }}');</script>{% endif %}
+{% block head %}{% endblock %}
+</head>
+<body>
+<a class="skip" href="#content">본문 바로가기</a>
+{% set brandHtml %}<img class="brand-mark" src="/assets/brand/namsan-mark.svg" alt="" width="44" height="42"><span class="brand-text"><span class="brand-ko" aria-hidden="true"><i data-c="노"></i><i data-c="무"></i><i data-c="법"></i><i data-c="인"></i><span class="sp"></span><i data-c="남"></i><i data-c="산"></i></span><span class="brand-pay">NAMSAN CASE</span></span>{% endset %}
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="{{ site.center }} 홈 · {{ site.name }}">{{ brandHtml | safe }}<span class="brand-sub">개별분쟁 해결센터</span></a>
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="site-nav" aria-label="메뉴 열기"><span></span><span></span><span></span></button>
+    <nav aria-label="주요 메뉴" class="nav" id="site-nav">
+      <a href="/#investigation"{% if page.url.startsWith('/investigation/') %} aria-current="page"{% endif %}>외부조사</a>
+      <a href="/#dismissal"{% if page.url.startsWith('/dismissal/') %} aria-current="page"{% endif %}>징계·해고</a>
+      <a href="/#dispute"{% if page.url in ['/employment-status/', '/restructuring/', '/personnel/'] %} aria-current="page"{% endif %}>기업 인사분쟁</a>
+      <a href="/labor-commission/"{% if page.url == '/labor-commission/' %} aria-current="page"{% endif %}>노동위원회</a>
+      <a href="/insights/"{% if page.url.startsWith('/insights/') %} aria-current="page"{% endif %}>실무 Q&amp;A</a>
+      <a class="btn btn-primary btn-sm" href="/contact/">상담</a>
+    </nav>
+  </div>
+</header>
+<main id="content">
+{{ content | safe }}
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-col">
+      <span class="brand footer-brand">{{ brandHtml | safe }}</span>
+      <strong>{{ site.center }}</strong>
+      <span>운영 {{ site.name }}{% if site.ceo %} · 대표 공인노무사 {{ site.ceo }}{% endif %}</span>
+      {% if site.bizNo %}<span>사업자등록번호 {{ site.bizNo }}</span>{% endif %}
+      {% if site.email %}<span>이메일 <a href="mailto:{{ site.email }}">{{ site.email }}</a></span>{% endif %}
+      {% if site.hours %}<span>상담시간 {{ site.hours }}</span>{% endif %}
+    </div>
+    {% for o in site.offices %}
+    <div class="footer-col">
+      <strong>{{ o.label }}</strong>
+      <span>{{ o.address }}</span>
+      <span>전화 <a href="tel:{{ o.phone.split('~')[0] }}">{{ o.phone }}</a>{% if o.fax %} · 팩스 {{ o.fax }}{% endif %}</span>
+    </div>
+    {% endfor %}
+    <div class="footer-col">
+      <a href="{{ site.mainSite }}">노무법인 남산 홈페이지</a>
+      <a href="{{ site.paySite }}">남산PAY 급여아웃소싱</a>
+      <a href="/privacy/">개인정보처리방침</a>
+    </div>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(() => {
+  const btn = document.querySelector('.menu-btn'), nav = document.getElementById('site-nav');
+  if (btn && nav) {
+    btn.addEventListener('click', () => { const open = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', open); btn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기'); });
+    nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }));
+  }
+})();
+(() => {
+  const toast = document.getElementById('toast');
+  let t;
+  const show = (msg) => { toast.textContent = msg; toast.classList.add('on'); clearTimeout(t); t = setTimeout(() => toast.classList.remove('on'), 2600); };
+  document.querySelectorAll('a[href^="mailto:"]').forEach(a => {
+    a.addEventListener('click', () => {
+      const addr = a.getAttribute('href').slice(7).split('?')[0];
+      try { navigator.clipboard.writeText(addr).then(() => show(addr + ' 주소가 복사되었습니다'), () => {}); } catch (e) {}
+    });
+  });
+})();
+</script>
+</body>
+</html>
