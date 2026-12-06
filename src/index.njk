@@ -19,6 +19,7 @@ layout: base.njk
     <div class="hero-cta">
       <a class="btn btn-light" href="#contact">급여아웃소싱 상담하기</a>
       <a class="btn btn-outline" href="#price">비용 보기</a>
+      <a class="btn btn-outline" href="{{ site.kakao }}" target="_blank" rel="noopener">카카오톡 상담</a>
     </div>
   </div>
 </section>
@@ -311,7 +312,7 @@ layout: base.njk
       <div class="placeholder-actions">
         {% if site.phone %}<a class="btn btn-primary" href="tel:{{ site.phone.split('~')[0] }}">전화 {{ site.phone }}</a>{% endif %}
         {% if site.email %}<a class="btn btn-ghost" href="mailto:{{ site.email }}?subject=%EA%B8%89%EC%97%AC%20%EC%95%84%EC%9B%83%EC%86%8C%EC%8B%B1%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98">이메일 {{ site.email }}</a>{% endif %}
-        {% if site.kakao %}<a class="btn btn-ghost" href="{{ site.kakao }}" target="_blank" rel="noopener">카카오톡 상담</a>{% endif %}
+        {% if site.kakao %}<a class="btn btn-kakao" href="{{ site.kakao }}" target="_blank" rel="noopener">카카오톡 상담</a>{% endif %}
       </div>
     </div>
     {% endif %}
