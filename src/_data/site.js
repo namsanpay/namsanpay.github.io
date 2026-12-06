@@ -17,6 +17,7 @@ export default {
   fax: "02-585-7743",
   hours: "평일 09:00 – 18:00 (점심 12:00 – 13:00)",
   mainSite: "https://www.namsanhr.com",
+  caseSite: "",          // 남산 인사분쟁 해결센터(namsancase.com) 공개되면 "https://namsancase.com" 입력
   ceo: "정규형",          // 대표 공인노무사 성명
   bizNo: "",            // 사업자등록번호
   offices: [
