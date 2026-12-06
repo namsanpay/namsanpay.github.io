@@ -17,7 +17,7 @@ const org = {
   description: site.description,
   telephone: tel(site.phone),
   email: site.email,
-  sameAs: [site.mainSite],
+  sameAs: [site.mainSite, site.kakao].filter(Boolean),
   founder: { "@type": "Person", name: site.ceo, jobTitle: "대표 공인노무사" },
   foundingDate: "2008-11-17",
   areaServed: { "@type": "Country", name: "대한민국" },

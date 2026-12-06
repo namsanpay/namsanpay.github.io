@@ -15,6 +15,8 @@ export default {
   // 일터혁신 컨설팅 담당 — 박주희 노무사 직통번호·이메일을 받으면 여기만 바꾸면 됨
   workplace: { name: "박주희 공인노무사", phone: "010-8423-2272", email: "jh.park@namsanhr.com" },
   fax: "02-585-7743",
+  mobile: "010-7654-8306",
+  kakao: "https://pf.kakao.com/_jYxhxmX",
   hours: "평일 09:00 – 18:00 (점심 12:00 – 13:00)",
   mainSite: "https://www.namsanhr.com",
   ceo: "정규형",          // 대표 공인노무사 성명
