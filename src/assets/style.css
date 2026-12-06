@@ -462,11 +462,11 @@ h1,h2,h3{color:var(--navy)}
 .brand-pay2 strong{font-size:27px;font-weight:800;letter-spacing:-.02em;color:var(--navy)}
 .brand-pay2 em{font-style:normal;font-size:17px;font-weight:700;letter-spacing:-.02em;color:var(--gold)}
 /* 첫 화면: 큰 사진 한 장 + 왼쪽 흰 그라데이션, 홈에서는 상단 메뉴가 사진 위에 겹침 */
-body.home .site-header{position:absolute;left:0;right:0;top:0;z-index:30;background:transparent;border-bottom:0}
-.hero{position:relative;overflow:hidden;min-height:680px;background:#fff;color:var(--ink);border-bottom:0;display:flex;align-items:center}
+body.home .site-header{position:absolute;left:0;right:0;top:0;z-index:30;background:linear-gradient(180deg,rgba(255,255,255,.94) 0,rgba(255,255,255,.82) 62%,rgba(255,255,255,0) 100%);border-bottom:0}
+.hero{position:relative;overflow:hidden;min-height:680px;background:linear-gradient(100deg,#fff 0,#F4F9FE 60%,#EAF3FC 100%);color:var(--ink);border-bottom:0;display:flex;align-items:center}
 .hero::after{display:none}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#fff 0,#fff 36%,rgba(255,255,255,.7) 46%,rgba(255,255,255,.25) 58%,rgba(255,255,255,0) 70%)}
-.hero-bg{position:absolute;right:0;top:0;width:58%;height:100%;object-fit:cover;object-position:center 92%;z-index:0;max-width:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%);mask-image:linear-gradient(90deg,transparent 0,#000 30%)}
+.hero-bg{position:absolute;right:0;top:0;width:60%;height:100%;object-fit:cover;object-position:center top;z-index:0;max-width:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%);mask-image:linear-gradient(90deg,transparent 0,#000 30%)}
 .hero-grid{position:relative;z-index:2;display:block;width:100%;max-width:1320px;padding-top:150px;padding-bottom:84px}
 .hero-copy{display:flex;flex-direction:column;gap:20px;max-width:700px}
 .hero-kicker{margin:0;display:flex;align-items:center;gap:14px;font-size:17px;font-weight:700;color:var(--navy)}
@@ -545,10 +545,10 @@ th{background:var(--gold-tint);color:var(--navy)}
   .nav a.btn{box-shadow:none}
   .hero{display:block;min-height:0}
   .hero::before{display:none}
-  .hero-bg{position:relative;display:block;order:2;width:100%;height:300px;object-position:center 30%;z-index:0;-webkit-mask-image:none;mask-image:none}
-  .hero-grid{padding-top:36px;padding-bottom:40px}
+  .hero-bg{position:relative;display:block;order:1;width:calc(100% - 48px);max-width:720px;height:230px;margin:18px auto 0;border-radius:18px;object-position:center 38%;z-index:0;-webkit-mask-image:none;mask-image:none;box-shadow:0 12px 28px rgba(11,42,91,.16);outline:1px solid rgba(255,255,255,.7);outline-offset:-1px}
+  .hero-grid{padding-top:26px;padding-bottom:36px}
   .hero{display:flex;flex-direction:column}
-  .hero-grid{order:1}
+  .hero-grid{order:2}
   .hero h1,.hero h1.hero-title,.hero .hero-title{font-size:34px}
   .hero-sub{font-size:18px}.hero-lead{font-size:16px}
   .hero-cta .btn{min-width:0;flex:1 1 180px}
@@ -562,7 +562,7 @@ th{background:var(--gold-tint);color:var(--navy)}
   .brand-pay2 strong{font-size:19px}.brand-pay2 em{font-size:12px}
   .hero-kicker{font-size:14px}.hero-kicker::before{flex-basis:36px}
   .hero h1,.hero h1.hero-title,.hero .hero-title{font-size:30px}
-  .hero-bg{height:240px}
+  .hero-bg{height:200px;width:calc(100% - 48px);margin-top:14px}
   .quick-card{padding:6px 12px}.quick-card strong{font-size:17px}.quick-card span{font-size:13.5px}
 }
 /* 휴대폰: 글자 카드 안 표가 화면 밖으로 밀리지 않게 */
