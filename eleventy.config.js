@@ -50,6 +50,16 @@ export default function (eleventyConfig) {
     const p = (n) => String(n).padStart(2, "0");
     return `${dt.getFullYear()}.${p(dt.getMonth() + 1)}.${p(dt.getDate())}`;
   });
+  // 한국시간 기준 날짜 (예: 2026.12.06) — 글 상단 작성일·수정일 표시용
+  eleventyConfig.addFilter("kdate", (d) => {
+    const k = new Date(new Date(d).getTime() + 9 * 3600 * 1000);
+    const p = (n) => String(n).padStart(2, "0");
+    return `${k.getUTCFullYear()}.${p(k.getUTCMonth() + 1)}.${p(k.getUTCDate())}`;
+  });
+  eleventyConfig.addFilter("kiso", (d) => {
+    const k = new Date(new Date(d).getTime() + 9 * 3600 * 1000);
+    return k.toISOString().slice(0, 10);
+  });
   eleventyConfig.addFilter("iso", (d) => new Date(d).toISOString());
   eleventyConfig.addFilter("excerpt", (html = "") =>
     html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 120)

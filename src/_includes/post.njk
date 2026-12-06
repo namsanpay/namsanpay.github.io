@@ -6,7 +6,7 @@ layout: base.njk
   <a class="back" href="/board/">← 목록으로</a>
   <p><a class="cat" href="/board/?cat={{ category | urlencode }}">{{ category }}</a></p>
   <h1>{{ title }}</h1>
-  {% if author %}<p class="meta">{{ author }}</p>{% endif %}
+  <p class="meta">{% if author %}{{ author }} · {% endif %}<time datetime="{{ page.date | kiso }}">{{ page.date | kdate }}</time> 작성{% if updated %} · <time datetime="{{ updated | kiso }}">{{ updated | kdate }}</time> 수정{% endif %}</p>
   <div class="prose">
     {{ content | safe }}
   </div>
@@ -32,7 +32,8 @@ layout: base.njk
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": {{ title | dump | safe }},
-  "datePublished": "{{ page.date | iso }}",
+  "datePublished": "{{ page.date | iso }}",{% if updated %}
+  "dateModified": "{{ updated | iso }}",{% endif %}
   "author": { "@type": "Organization", "name": "{{ site.name }}" },
   "publisher": { "@type": "Organization", "name": "{{ site.name }}" },
   "mainEntityOfPage": "{{ site.url }}{{ page.url }}"
