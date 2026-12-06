@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=mxbd0qli">
+<link rel="stylesheet" href="/assets/style.css?v=mxbomv9e">
 
 
 </head>
@@ -102,6 +102,8 @@
       <span>대표 공인노무사 정규형</span>
       
       <span>이메일 <a href="mailto:namsan@namsanhr.com">namsan@namsanhr.com</a></span>
+      <span>휴대폰 <a href="tel:010-7654-8306">010-7654-8306</a></span>
+      <span><a href="https://pf.kakao.com/_jYxhxmX" target="_blank" rel="noopener">카카오톡 상담</a></span>
       <span>상담시간 평일 09:00 – 18:00 (점심 12:00 – 13:00)</span>
     </div>
     
@@ -145,14 +147,14 @@
     });
   });
 })();
-// 문의 행동 기록(분석 코드가 있을 때만): 전화·이메일·견적 문의 버튼
+// 문의 행동 기록(분석 코드가 있을 때만): 전화·이메일·카카오톡·견적 문의 버튼
 (() => {
   if (typeof window.gtag !== 'function') return;
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[href]');
     if (!a) return;
     const h = a.getAttribute('href');
-    const method = h.startsWith('tel:') ? 'phone' : h.startsWith('mailto:') ? 'email' : /#contact$/.test(h) ? 'quote_button' : '';
+    const method = h.startsWith('tel:') ? 'phone' : h.startsWith('mailto:') ? 'email' : /#contact$/.test(h) ? 'quote_button' : h.startsWith('https://pf.kakao.com/') ? 'kakao' : '';
     if (method) gtag('event', 'contact_click', { method, link_url: h, page_location: location.href });
   });
 })();
