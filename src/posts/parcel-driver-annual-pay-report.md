@@ -1,10 +1,9 @@
 ---
 title: "택배기사도 고용보험 보수총액 신고를 하나요?"
-date: 2026-12-01T00:00:00+09:00
+date: 2026-12-11T10:55:00+09:00
 category: 노무제공자
 author: 노무법인 남산
 guideNo: 26
-draft: true
 description: "고용보험은 합니다."
 ---
 
