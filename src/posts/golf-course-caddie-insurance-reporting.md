@@ -1,10 +1,9 @@
 ---
 title: "골프장은 캐디 고용·산재보험을 꼭 신고해야 하나요?"
-date: 2026-12-01T00:00:00+09:00
+date: 2026-12-12T10:52:00+09:00
 category: 노무제공자
 author: 노무법인 남산
 guideNo: 41
-draft: true
 description: "네, 신고해야 합니다."
 ---
 
