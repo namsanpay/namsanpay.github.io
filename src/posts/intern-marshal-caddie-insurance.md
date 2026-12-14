@@ -1,10 +1,9 @@
 ---
 title: "인턴캐디·마샬캐디도 보험 신고 대상인가요?"
-date: 2026-12-01T00:00:00+09:00
+date: 2026-12-14T10:57:00+09:00
 category: 노무제공자
 author: 노무법인 남산
 guideNo: 58
-draft: true
 description: "계약 형태에 따라 달라집니다."
 ---
 
