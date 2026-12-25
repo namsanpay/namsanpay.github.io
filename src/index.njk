@@ -15,13 +15,8 @@ layout: base.njk
 </section>
 
 <section id="intro" class="sort">
-  <div class="run"><div class="stage"><div class="wrap">
-    <div class="say"><h2>급여 계산은 끝났는데,<br>법적으로도 맞을까요?</h2><p class="end">계산은 프로그램이,<br>기준은 노무사가 잡습니다.</p></div>
-    <div class="pile" role="img" aria-label="흩어진 출퇴근 기록, 근로계약서, 임금명세서, 4대보험 신고 목록, 연차 관리대장이 급여대장 한 장 아래로 정리되고, 직책수당 칸에 빨간 펜으로 통상임금에 넣었는지 확인하라고 표시되는 예시 그림">
-      <img src="/assets/home/time.webp?v=2" alt="" style="--w:50%"><img src="/assets/home/contract.webp" alt="" style="--w:50%"><img src="/assets/home/slip.webp" alt="" style="--w:46%"><img src="/assets/home/insure.webp" alt="" style="--w:60%"><img src="/assets/home/leave.webp" alt="" style="--w:50%">
-      <div class="led"><img src="/assets/home/ledger2.webp?v=3" alt="" width="1720" height="956"><svg viewBox="0 0 1720 956" fill="none" stroke="#D3231D" stroke-width="7" stroke-linecap="round" aria-hidden="true"><path pathLength="1" d="M560 470C470 480 462 556 610 566C770 576 786 486 680 466C620 454 530 458 484 494"/><path pathLength="1" d="M618 570C608 612 622 640 660 662"/></svg><img class="nt" src="/assets/home/note.webp" alt=""></div>
-    </div>
-  </div></div></div>
+  <div class="wrap ask"><h2>급여 계산은 끝났는데,<br>법적으로도 맞을까요?</h2><p class="end">계산은 프로그램이,<br>기준은 노무사가 잡습니다.</p></div>
+  <img class="expert" src="/assets/home/expert.webp" alt="두 사람이 책상에 놓인 급여대장을 함께 보며 빨간 펜으로 표시한 직책수당을 확인하는 모습(연출 사진)" width="2400" height="1056">
   <div class="wrap told"><div class="prose-block">
     <p>급여프로그램이 계산한 결과가 항상 올바른 임금은 아닙니다. 통상임금의 범위를 잘못 설정하거나 연장·야간·휴일근로수당의 계산기준을 잘못 적용하면, 매월 급여를 제때 지급했더라도 임금체불 문제가 생길 수 있습니다.</p>
     <p>정기상여금, 성과급, 각종 수당이 통상임금에 포함되는지, 평균임금은 어떻게 산정하는지, 퇴직금과 연차미사용수당은 어떤 기준으로 계산하는지 검토해야 합니다.</p>
@@ -55,7 +50,8 @@ layout: base.njk
 
 <section id="scope" class="table-top"><div class="wrap">
   <div class="form1"><h2>급여부터 4대보험까지, 필요한 업무를 체계적으로 관리합니다</h2>
-<div class="fr"><h3>급여 계산·지급 관리</h3><ul>
+<div class="works"><img class="room" src="/assets/home/desk.webp" alt="" width="1357" height="1341" loading="lazy"><div class="items">
+<details name="scope" open><summary><h3>급여 계산·지급 관리</h3></summary><ul>
         <li>월 급여 계산, 급여대장 작성</li>
         <li>근로자별 임금명세서 작성·발송(이메일 또는 서면)</li>
         <li>시급제·월급제·연봉제 등 급여 형태별 산정</li>
@@ -63,16 +59,16 @@ layout: base.njk
         <li>연장·야간·휴일근로수당 산정</li>
         <li>중도 입사·퇴사자 일할 계산</li>
         <li>은행별 급여이체명세서 작성</li>
-      </ul></div>
-<div class="fr"><h3>연차·퇴직금·상여</h3><ul>
+      </ul><img src="/assets/home/slip.webp" alt="임금명세서 예시 그림" width="800" height="724" loading="lazy"></details>
+<details name="scope"><summary><h3>연차·퇴직금·상여</h3></summary><ul>
         <li>근로자별 연차 발생·사용 관리, 연차수당 정산</li>
         <li>퇴직 시 연차수당의 평균임금 포함 여부 검토</li>
         <li>상여금·성과급 지급 관리</li>
         <li>퇴직금·퇴직소득세 산정, 퇴직자 일괄 관리</li>
         <li>미사용 연차수당 등 퇴직 시 지급항목 검토, 중도퇴사자 최종 급여 정산</li>
         <li>퇴직연금 유형별 부담금 산정(DC형), DB형 급여자료 관리</li>
-      </ul></div>
-<div class="fr"><h3>4대보험 신고·관리</h3><ul>
+      </ul><img src="/assets/home/leave.webp" alt="연차 관리대장 예시 그림" width="860" height="1024" loading="lazy"></details>
+<details name="scope"><summary><h3>4대보험 신고·관리</h3></summary><ul>
         <li>고용·산재·건강보험·국민연금 자격 취득·상실 신고</li>
         <li>이직확인서 작성·신고</li>
         <li>보수총액 신고, 보수월액 변경신고, 퇴직·연말 보험료 정산</li>
@@ -81,20 +77,21 @@ layout: base.njk
         <li>매월 보험별 고지내역 검토, 개인별 보험료 공제 반영</li>
         <li>고용·산재보험 가입증명원·완납증명서 발급 대행</li>
         <li>노무제공자(택배기사·보험설계사 등) 고용·산재보험 신고</li>
-      </ul></div>
-<div class="fr"><h3>세무 연계·지원금</h3><ul>
+      </ul><img src="/assets/home/insure.webp" alt="4대보험 신고 목록 예시 그림" width="1040" height="956" loading="lazy"></details>
+<details name="scope"><summary><h3>세무 연계·지원금</h3></summary><ul>
         <li>원천세 신고·연말정산용 급여자료 정리, 회사 세무대리인 전달</li>
         <li>원천징수·연말정산 신고 위임(선택, 별도 비용)</li>
         <li>고용보험법상 각종 지원금 신청 대행</li>
-      </ul></div>
-<div class="fr"><h3>노무 검토</h3><ul>
+      </ul><img src="/assets/home/tax.webp" alt="원천세 신고용 급여자료 예시 그림" width="960" height="956" loading="lazy"></details>
+<details name="scope"><summary><h3>노무 검토</h3></summary><ul>
         <li>통상임금·평균임금 산정기준 검토</li>
         <li>고정OT·포괄임금 약정 관련 급여산정 검토</li>
         <li>최저임금 적용 및 임금항목 확인</li>
         <li>근로계약서·취업규칙·임금 지급 기준 점검</li>
         <li>휴직기간 급여, 퇴직금 평균임금 등 판단 사항 검토</li>
         <li>급여 관련 질의 상시 응대</li>
-      </ul></div>
+      </ul><img src="/assets/home/contract.webp" alt="근로계약서 예시 그림" width="860" height="882" loading="lazy"></details>
+</div></div>
   <p class="note">개별 업무의 수행 범위와 세무대리인 연계 여부는 고객사와의 계약에 따라 정합니다.</p></div>
 </div></section>
 
@@ -261,7 +258,7 @@ layout: base.njk
     {% endif %}
   </div>
 </section>
-<p class="credit"><span class="wrap">첫 화면 사진 출처: ⓒ한국관광콘텐츠랩-최린, 공공누리 제1유형</span></p>
+<p class="credit"><span class="wrap">사진 출처: 남산골한옥마을 ⓒ한국관광콘텐츠랩-최린, 공공누리 제1유형. 업무 장면은 Unsplash의 Olena Kholina, Microsoft 365 사진에 예시 서류를 넣어 만든 연출 사진</span></p>
 </div>
 <script>
 (() => {
@@ -278,34 +275,3 @@ layout: base.njk
 })();
 </script>
 
-<script>
-(() => {
-  // 서류 정리 장면: 스크롤한 만큼만 움직임. 스크립트가 없거나 움직임 줄이기 설정이면 정리된 상태로 보임
-  const box = document.querySelector('.sort'), run = box && box.querySelector('.run'), stage = box && box.querySelector('.stage');
-  if (!box || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const pile = box.querySelector('.pile'), sheets = [...pile.querySelectorAll(':scope > img')], led = pile.querySelector('.led');
-  const ink = [...led.querySelectorAll('path')], nt = led.querySelector('.nt'), q = box.querySelector('h2'), end = box.querySelector('.end');
-  box.classList.add('go');
-  const cl = (v) => Math.min(1, Math.max(0, v)), ss = (a, b, v) => { v = cl((v - a) / (b - a)); return v * v * (3 - 2 * v); };
-  // 시작 위치: 가로·세로는 서류 더미 너비 대비, 회전은 도
-  const wide = [[-.47, -.5, -13], [.34, -.5, 9], [-.55, .42, 8], [.42, .4, -10], [-.08, .56, 5]], tall = [[-.3, -.32, -13], [.32, -.36, 10], [-.34, .5, 9], [.3, .56, -11], [-.02, .98, 5]];
-  const rest = [[-.03, -.02, -3.2], [.03, .01, 2.6], [-.02, .03, -1.6], [.02, -.03, 3.4], [0, .02, -2.2]];
-  let cur = -1, on = false, last = -1;
-  const draw = () => {
-    if (!on) return;
-    const want = cl(-run.getBoundingClientRect().top / Math.max(1, run.offsetHeight - stage.offsetHeight));
-    cur = cur < 0 ? want : cur + (want - cur) * .16; if (Math.abs(want - cur) < .0005) cur = want;
-    if (cur !== last) {
-      last = cur;
-      const w = pile.clientWidth, from = innerWidth > 900 ? wide : tall;
-      sheets.forEach((s, i) => { const t = ss(.04 + i * .07, .4 + i * .07, cur), a = from[i], b = rest[i], m = (k) => a[k] + (b[k] - a[k]) * t; s.style.transform = `translate(-50%,-50%) translate(${m(0) * w}px,${m(1) * w}px) rotate(${m(2)}deg)`; });
-      const t = ss(.34, .7, cur); led.style.transform = `translate(-50%,-50%) translate(${(1 - t) * .16 * w}px,${(1 - t) * (innerWidth > 900 ? .02 : .1) * w}px) rotate(${(1 - t) * -7 - .6}deg)`;
-      ink[0].style.strokeDashoffset = 1 - ss(.72, .84, cur); ink[1].style.strokeDashoffset = 1 - ss(.84, .88, cur); ink[1].style.opacity = cur > .84 ? 1 : 0; ink[0].style.opacity = cur > .72 ? 1 : 0;
-      nt.style.clipPath = `inset(-10% ${100 - 100 * ss(.86, .98, cur)}% -10% 0)`;
-      const o = ss(.58, .72, cur); q.style.opacity = 1 - o; end.style.opacity = o; q.style.transform = `translateY(${-24 * o}px)`; end.style.transform = `translateY(${24 * (1 - o)}px)`;
-    }
-    requestAnimationFrame(draw);
-  };
-  new IntersectionObserver((e) => { const v = e[0].isIntersecting; if (v && !on) { on = true; requestAnimationFrame(draw); } on = v; }).observe(run);
-})();
-</script>
