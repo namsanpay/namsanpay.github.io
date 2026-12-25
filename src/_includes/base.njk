@@ -28,7 +28,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v={{ buildVer }}">
+<link rel="stylesheet" href="/assets/style.css?v={{ buildVer }}">{% if page.url == '/' %}
+<link rel="stylesheet" href="/assets/home.css?v={{ buildVer }}">{% endif %}
 {% if site.ga4Id %}<script async src="https://www.googletagmanager.com/gtag/js?id={{ site.ga4Id }}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','{{ site.ga4Id }}');</script>{% endif %}
 {% block head %}{% endblock %}
