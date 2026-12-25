@@ -92,9 +92,6 @@
 
 /* === 2026-12-25 2차: 짙은 남산 첫 화면 + 흩어진 서류가 정리되는 장면 === */
 .home{--dk:#0B1A33}
-@media(min-width:901px){body:has(.home) .site-header{position:absolute;left:0;right:0;top:0;z-index:20;background:none;border:0}
-body:has(.home) .site-header .nav a:not(.btn),body:has(.home) .site-header .brand-sub{color:#fff}body:has(.home) .site-header .brand-sub{border-color:#ffffff59}
-body:has(.home) .site-header .brand-pay,body:has(.home) .site-header .brand-ko i{color:#fff}body:has(.home) .site-header .btn{background:#fff;color:#0F2B54;border-radius:4px}}
 .top{height:100vh;height:100svh;min-height:640px;max-height:1080px;background:var(--dk);color:#fff}
 .view{height:100%;background:linear-gradient(transparent 45%,#0b1a33c7 100%)}
 .top .wrap{height:100%;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:24px 56px;align-items:end;padding-top:0;padding-bottom:clamp(44px,7vh,76px)}
@@ -131,6 +128,7 @@ body:has(.home) .site-header .brand-pay,body:has(.home) .site-header .brand-ko i
 @media(max-width:900px){.pile{width:106%;margin-left:-3%}}
 .stage{background:linear-gradient(transparent 70%,var(--dk)),radial-gradient(80% 90% at 70% 45%,#1f3f70,#12264a 58%,var(--dk))}
 .home .credit{margin:0;background:var(--dk);color:#B9C7DC;font-size:14px;padding:14px 0}.credit .wrap{display:block}
-/* 첫 화면: 원본 해돋이 색 그대로, 글 뒤와 메뉴 뒤만 어둡게 */
-.view{background:linear-gradient(#14203ab3,#14203a00 20%),linear-gradient(#0b1a3300 40%,#0b1a33a6 66%,#0b1a33f2 100%),url(/assets/home/namsan-dawn.webp) 50% 0/cover no-repeat}
-@media(max-width:900px){.view{background:linear-gradient(#0b1a3300 28%,#0b1a33e6 54%,var(--dk) 65%),url(/assets/home/namsan-dawn.webp) 53% 0/auto 66% no-repeat,var(--dk)}}
+/* 첫 화면: 남산골한옥마을(2026-12-25 대표 지정). 상단 메뉴는 흰 바탕, 글 뒤만 어둡게 */
+@media(min-width:901px){.top{height:calc(100vh - 75px);height:calc(100svh - 75px);min-height:620px;max-height:1010px}}
+.view{background:linear-gradient(#0b1a3300 40%,#0b1a3399 64%,#0b1a33f0 100%),url(/assets/home/hanok.webp) 50% 12%/cover no-repeat}
+@media(max-width:900px){.view{background:linear-gradient(#0b1a3300 34%,#0b1a33d9 55%,var(--dk) 66%),url(/assets/home/hanok.webp) 24% 0/auto 67% no-repeat,var(--dk)}}
