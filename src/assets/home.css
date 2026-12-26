@@ -137,7 +137,7 @@ body:has(.home) .site-header{border:0}
 .top h1{font-size:clamp(44px,5vw,74px);line-height:1.18}
 .top .side p{max-width:none;margin:22px auto 26px;font-size:18px;color:#143258;font-weight:500}
 .top .btn-light{background:var(--n);color:#fff;border-color:var(--n)}.top .txt{color:var(--n)}
-.view{order:2;position:relative;height:auto;aspect-ratio:1792/1330;max-height:1120px;width:100%;margin-top:-42px;background:linear-gradient(var(--sky),#b0d0ec00 6%),url(/assets/home/hanok-center.webp) 50% 0/cover no-repeat}
+.view{order:2;position:relative;height:auto;aspect-ratio:1792/1330;max-height:1120px;width:100%;margin-top:-42px;background:linear-gradient(var(--sky),#b0d0ec00 6%)}
 /* 서류 장면 */
 .home .sort{background:var(--pale);color:var(--n)}.stage{background:var(--pale)}
 .pile>img{box-shadow:0 10px 30px #0f2b5426}.led{box-shadow:0 18px 50px #0f2b5433}
@@ -202,7 +202,7 @@ body:has(.home) .site-header{border:0}
 @media(max-width:900px){
  .home .sort{padding-top:72px}.ask{display:block}.ask .end{margin-top:18px}.expert{height:300px;object-position:44% 42%;margin-top:34px}.told{padding-top:48px}
  .top{text-align:left}.top .wrap{padding-top:30px}.top h1{font-size:clamp(36px,10.4vw,50px)}.top .side p{margin:16px 0 20px;font-size:16.5px}
- .view{aspect-ratio:auto;height:460px;margin-top:-4px;background:linear-gradient(var(--sky),#b0d0ec00 6%),url(/assets/home/hanok-center.webp) 35% 0/auto 104% no-repeat}
+ .view{aspect-ratio:auto;height:460px;margin-top:-4px;background:linear-gradient(var(--sky),#b0d0ec00 6%)}
  .home .sort ul.facts{padding-top:40px;padding-bottom:72px}
  .home .reasons li{margin-bottom:36px}.home .reasons h3{font-size:21px}
  .table-top{padding:76px 0}.table-top .wrap{padding:0 22px}
@@ -211,3 +211,12 @@ body:has(.home) .site-header{border:0}
  .home .steps{gap:30px}.home .steps .step-no{font-size:36px}
  .news .grid-3{grid-template-columns:minmax(0,1fr);gap:28px}.home .news .card-title{font-size:19px}
 }
+/* 첫 화면: 한강 야경 */
+.home{--night:#0E2A52}
+.top{background:var(--night);color:#fff;height:calc(100svh - 75px);min-height:640px;max-height:1000px}
+.view{position:absolute;inset:0;height:100%;max-height:none;aspect-ratio:auto;margin:0;background:linear-gradient(#0a1f42a6,#0a1f4266 48%,#0a1f4200 66%),url(/assets/home/hangang-night.webp) 60% 100%/cover no-repeat}
+.top .wrap{padding-top:clamp(40px,8vh,84px)}
+.top .side p{color:#fff}
+.top .btn-light{background:#fff;color:var(--n);border-color:#fff}.top .txt{color:#fff}
+@media(max-width:900px){.top{height:calc(100svh - 73px);min-height:620px;max-height:860px}.top .wrap{padding-top:34px}
+ .view{height:100%;margin:0;background:linear-gradient(#0a1f42a6,#0a1f4266 50%,#0a1f4200 66%),url(/assets/home/hangang-night.webp) 66% 100%/cover no-repeat}}
